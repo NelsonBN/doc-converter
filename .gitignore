@@ -1,0 +1,13 @@
+# dotenv files
+.env
+
+# input files
+.input
+
+# output files
+.output
+
+.tmp
+
+# python
+__pycache__/

@@ -1,0 +1,30 @@
+services:
+
+  epub2:
+    container_name: epub2
+    image: pandoc/extra:3.1
+    volumes:
+      - ${INPUT_PATH:-./.input}:/.input
+      - ${OUTPUT_PATH:-./.output}:/.output
+      - ./src/epub2/convert.sh:/convert.sh:ro
+    environment:
+      - INPUT_DIR=/.input
+      - OUTPUT_DIR=/.output
+      - OUTPUT_FORMAT=${OUTPUT_FORMAT:-md}
+    entrypoint: ["sh", "/convert.sh"]
+
+  pdf2:
+    container_name: pdf2
+    build:
+      context: ./src/pdf2
+      dockerfile: Dockerfile
+    image: pdf2:latest
+    volumes:
+      - ${INPUT_PATH:-./.input}:/.input
+      - ${OUTPUT_PATH:-./.output}:/.output
+      - ./src/pdf2/convert.py:/convert.py:ro
+    environment:
+      - INPUT_DIR=/.input
+      - OUTPUT_DIR=/.output
+      - OUTPUT_FORMAT=${OUTPUT_FORMAT:-md}
+    entrypoint: ["python", "/convert.py"]
