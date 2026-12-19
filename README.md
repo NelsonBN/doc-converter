@@ -15,13 +15,13 @@ doc-converter/
 Input and output folders are read from `.env` (optional). Defaults are `./.input` and `./.output`.
 
 ```bash
-cp .env.example .env   # then edit INPUT_PATH / OUTPUT_PATH / OUTPUT_FORMAT
+cp .env.example .env   # then edit INPUT_PATH / OUTPUT_DIR / OUTPUT_FORMAT
 ```
 
 | Variable | Default | Description |
 |---|---|---|
 | `INPUT_PATH` | `./.input` | Folder with the files to convert |
-| `OUTPUT_PATH` | `./.output` | Folder where results are written |
+| `OUTPUT_DIR` | `./.output` | Folder where results are written |
 | `OUTPUT_FORMAT` | `md` | `md` or `pdf`. `pdf` applies to epub2 only; pdf2 ignores it (pdf -> pdf is not supported) |
 
 

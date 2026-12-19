@@ -2,6 +2,7 @@
 import glob
 import os
 import sys
+import time
 
 import pymupdf4llm
 
@@ -22,13 +23,29 @@ print(f"Searching for PDFs in {input_dir}...")
 pdfs = sorted(glob.glob(os.path.join(input_dir, "*.pdf")))
 print(f"Files in {input_dir}: {len(pdfs)} pdf(s)\n")
 
+
+
+def ensure_dir(path, attempts=5):
+    """mkdir -p that tolerates the transient EEXIST Docker Desktop bind mounts
+    raise on Windows when the folder was just created/removed on the host."""
+    for attempt in range(attempts):
+        try:
+            os.makedirs(path, exist_ok=True)
+            return
+        except FileExistsError:
+            if os.path.isdir(path):
+                return
+            time.sleep(0.5)
+    os.makedirs(path, exist_ok=True)
+
+
 count = 0
 for pdf in pdfs:
     name = os.path.splitext(os.path.basename(pdf))[0]
     book_out = os.path.join(output_dir, name)
-    os.makedirs(book_out, exist_ok=True)
     print(f"Converting: {name}.pdf -> md...")
     try:
+        ensure_dir(book_out)
         # Relative image_path keeps the links in the .md relative to the file.
         os.chdir(book_out)
         md = pymupdf4llm.to_markdown(
